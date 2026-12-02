@@ -293,7 +293,7 @@ impl TerminalManager {
             }
             // ponytail: set_size preserves existing screen content; recreating
             // the parser would wipe the visible buffer on every resize.
-            s.parser.set_size(rows, cols);
+            s.parser.screen_mut().set_size(rows, cols);
         }
     }
     /// Drain pending bytes from the active session's channel into the parser.

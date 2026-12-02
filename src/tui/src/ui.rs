@@ -3209,7 +3209,7 @@ fn draw_terminal_screen(frame: &mut Frame, area: Rect, app: &mut App) {
     let Some(sess) = app.terminal_mgr.active_session_mut() else {
         return;
     };
-    sess.parser.set_scrollback(sess.scrollback);
+    sess.parser.screen_mut().set_scrollback(sess.scrollback);
     let screen = sess.parser.screen();
     // Terminal defaults: light text on dark background (Dracula-inspired)
     let term_fg = FG;
