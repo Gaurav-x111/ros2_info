@@ -306,30 +306,32 @@ fn github_token() -> Option<String> {
 fn github_api_get(path: &str) -> Result<serde_json::Value, String> {
     let url = format!("https://api.github.com{}", path);
     let mut req = ureq::get(&url)
-        .set("Accept", "application/vnd.github+json")
-        .set("User-Agent", "ros2-info-tui")
-        .set("X-GitHub-Api-Version", "2022-11-28");
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "ros2-info-tui")
+        .header("X-GitHub-Api-Version", "2022-11-28");
     if let Some(token) = github_token() {
-        req = req.set("Authorization", &format!("Bearer {}", token));
+        req = req.header("Authorization", &format!("Bearer {}", token));
     }
     req.call()
         .map_err(|e| format!("GitHub API request failed: {}", e))?
-        .into_json()
+        .body_mut()
+        .read_json()
         .map_err(|e| format!("GitHub API decode failed: {}", e))
 }
 
 fn github_api_post(path: &str, payload: &serde_json::Value) -> Result<serde_json::Value, String> {
     let url = format!("https://api.github.com{}", path);
     let mut req = ureq::post(&url)
-        .set("Accept", "application/vnd.github+json")
-        .set("User-Agent", "ros2-info-tui")
-        .set("X-GitHub-Api-Version", "2022-11-28");
+        .header("Accept", "application/vnd.github+json")
+        .header("User-Agent", "ros2-info-tui")
+        .header("X-GitHub-Api-Version", "2022-11-28");
     if let Some(token) = github_token() {
-        req = req.set("Authorization", &format!("Bearer {}", token));
+        req = req.header("Authorization", &format!("Bearer {}", token));
     }
     req.send_json(payload.clone())
         .map_err(|e| format!("GitHub API request failed: {}", e))?
-        .into_json()
+        .body_mut()
+        .read_json()
         .map_err(|e| format!("GitHub API decode failed: {}", e))
 }
 
