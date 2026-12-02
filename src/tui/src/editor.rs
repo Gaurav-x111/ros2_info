@@ -545,8 +545,7 @@ impl OpenFile {
         }
         let n = self.lines.len();
         let mut first = true;
-        for i in from_row..n {
-            let line = &self.lines[i];
+        for (i, line) in self.lines.iter().enumerate().skip(from_row) {
             let byte_start = if first {
                 line.char_indices()
                     .nth(from_col)
@@ -562,8 +561,7 @@ impl OpenFile {
                 return Some((i, char_idx, query.chars().count()));
             }
         }
-        for i in 0..from_row.min(n) {
-            let line = &self.lines[i];
+        for (i, line) in self.lines.iter().enumerate().take(from_row.min(n)) {
             if let Some(pos) = line.find(query) {
                 let char_idx = line[..pos].chars().count();
                 return Some((i, char_idx, query.chars().count()));
